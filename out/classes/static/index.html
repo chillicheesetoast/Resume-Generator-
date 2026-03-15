@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="2" width="24" height="24" rx="5" fill="#1a3565"/><path d="M7 9h14M7 13h9M7 17h11" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>ResumeForge</span>
+      </div>
+      <p class="tagline">Build a professional PDF resume in minutes</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Progress Bar -->
+    <div class="progress-bar-wrap">
+      <div class="progress-steps">
+        <div class="step active" data-step="1"><span class="step-num">1</span><span class="step-label">Personal</span></div>
+        <div class="step" data-step="2"><span class="step-num">2</span><span class="step-label">Experience</span></div>
+        <div class="step" data-step="3"><span class="step-num">3</span><span class="step-label">Education</span></div>
+        <div class="step" data-step="4"><span class="step-num">4</span><span class="step-label">Skills</span></div>
+        <div class="step" data-step="5"><span class="step-num">5</span><span class="step-label">Projects</span></div>
+        <div class="step" data-step="6"><span class="step-num">6</span><span class="step-label">Finalize</span></div>
+      </div>
+      <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <form id="resumeForm" novalidate>
+
+      <!-- STEP 1: Personal Info -->
+      <section class="form-step active" id="step1">
+        <h2 class="step-title">Personal Information</h2>
+        <p class="step-desc">Let's start with your basic contact details.</p>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullName" placeholder="Jane Doe" required />
+          </div>
+          <div class="field">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="jane@example.com" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="field">
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="New York, NY" />
+          </div>
+          <div class="field">
+            <label for="linkedin">LinkedIn URL</label>
+            <input type="text" id="linkedin" placeholder="linkedin.com/in/janedoe" />
+          </div>
+          <div class="field">
+            <label for="website">Website / Portfolio</label>
+            <input type="text" id="website" placeholder="janedoe.dev" />
+          </div>
+          <div class="field full">
+            <label for="summary">Professional Summary</label>
+            <textarea id="summary" rows="4" placeholder="A brief 2-3 sentence summary of your professional background and goals..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Experience -->
+      <section class="form-step" id="step2">
+        <h2 class="step-title">Work Experience</h2>
+        <p class="step-desc">Add your work history, starting with the most recent role.</p>
+        <div id="experienceList"></div>
+        <button type="button" class="btn-add" id="addExperience">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Add Position
+        </button>
+      </section>
+
+      <!-- STEP 3: Education -->
+      <section class="form-step" id="step3">
+        <h2 class="step-title">Education</h2>
+        <p class="step-desc">Add your educational qualifications.</p>
+        <div id="educationList"></div>
+        <button type="button" class="btn-add" id="addEducation">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Add Education
+        </button>
+      </section>
+
+      <!-- STEP 4: Skills -->
+      <section class="form-step" id="step4">
+        <h2 class="step-title">Skills</h2>
+        <p class="step-desc">Add your key technical and soft skills.</p>
+        <div class="field full">
+          <label for="skillInput">Add a Skill</label>
+          <div class="tag-input-wrap">
+            <input type="text" id="skillInput" placeholder="e.g. JavaScript, React, Leadership..." />
+            <button type="button" class="btn-tag-add" id="addSkillBtn">Add</button>
+          </div>
+          <p class="hint">Press Enter or click Add. You can also paste a comma-separated list.</p>
+        </div>
+        <div class="tag-list" id="skillTags"></div>
+
+        <div class="field full" style="margin-top:2rem;">
+          <label for="certInput">Certifications</label>
+          <div class="tag-input-wrap">
+            <input type="text" id="certInput" placeholder="e.g. AWS Certified Solutions Architect..." />
+            <button type="button" class="btn-tag-add" id="addCertBtn">Add</button>
+          </div>
+        </div>
+        <div class="tag-list" id="certTags"></div>
+      </section>
+
+      <!-- STEP 5: Projects -->
+      <section class="form-step" id="step5">
+        <h2 class="step-title">Projects <span class="optional-label">(Optional)</span></h2>
+        <p class="step-desc">Showcase notable projects to strengthen your resume.</p>
+        <div id="projectList"></div>
+        <button type="button" class="btn-add" id="addProject">
+          <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Add Project
+        </button>
+      </section>
+
+      <!-- STEP 6: Review & Generate -->
+      <section class="form-step" id="step6">
+        <h2 class="step-title">Review & Generate</h2>
+        <p class="step-desc">Review your information, then generate your PDF resume.</p>
+        <div id="summaryPreview" class="summary-card"></div>
+        <div class="generate-action">
+          <button type="submit" class="btn-generate" id="generateBtn">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2v10M6 8l4 4 4-4M3 14v2a1 1 0 001 1h12a1 1 0 001-1v-2" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Generate PDF Resume
+          </button>
+          <p class="generate-note">Your PDF will be generated and downloaded automatically.</p>
+        </div>
+      </section>
+
+    </form>
+
+    <!-- Navigation -->
+    <div class="form-nav">
+      <button type="button" class="btn-nav btn-prev" id="prevBtn" style="display:none;">← Back</button>
+      <button type="button" class="btn-nav btn-next" id="nextBtn">Next →</button>
+    </div>
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>Generating your resume…</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
